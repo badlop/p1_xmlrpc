@@ -14,11 +14,12 @@ jobs:
     container:
       image: public.ecr.aws/docker/library/erlang:${{ matrix.otp }}
     steps:
-    - run: rebar3 compile
-    - run: rebar3 xref
-    - run: rebar3 dialyzer
-    - run: rebar3 eunit -v
     - uses: actions/checkout@v6
+    - run: REBAR=rebar make
+    - run: make
+    - run: make eunit
+    - run: make xref
+    - run: make dialyzer
     - name: Send to Coveralls
       if: matrix.otp == 28
       env:
